@@ -98,6 +98,8 @@ To create several VMs, use `for_each` over a map of VM settings.
 | `scsihw` | `virtio-scsi-pci` | SCSI controller |
 | `storage` | – | Datastore for the disk and the cloud-init drive |
 | `disk_size` | – | Disk size in GB |
+| `disk_discard` | `on` | Pass discard/TRIM to the storage (`on` or `ignore`) |
+| `disk_file_format` | `null` | `qcow2`, `raw` or `vmdk`; `null` keeps the template's format. The provider does not convert existing disks, so set it to the disk's current format. LVM storage supports only `raw` |
 | `net_bridge` | – | Bridge, e.g. `vmbr0` |
 | `net_model` | `virtio` | NIC model |
 | `net_vlan_id` | `null` | VLAN tag of the NIC on a VLAN-aware bridge. `null` = untagged |

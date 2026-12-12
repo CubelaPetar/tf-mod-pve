@@ -56,6 +56,8 @@ resource "proxmox_virtual_environment_vm" "vm" {
     datastore_id = var.storage
     interface    = "scsi0"
     size         = var.disk_size
+    discard      = var.disk_discard
+    file_format  = var.disk_file_format
   }
 
   network_device {

@@ -92,6 +92,18 @@ variable "disk_size" {
   description = "Disk size in GB"
 }
 
+variable "disk_discard" {
+  type        = string
+  description = "Pass discard/TRIM to the storage: on or ignore"
+  default     = "on"
+}
+
+variable "disk_file_format" {
+  type        = string
+  description = "Disk format: qcow2, raw or vmdk. null keeps the template's format. Only applies to new disks"
+  default     = null
+}
+
 variable "net_bridge" {
   type        = string
   description = "Network bridge interface"
